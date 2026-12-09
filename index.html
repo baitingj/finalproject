@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Portfolio HTML Game</title>
+  <meta
+    name="description"
+    content="Baiting Jiang's interactive portfolio: coursework and personal game and board-game projects, resume and contact, presented as a walkable pixel island."
+  />
+  <meta name="theme-color" content="#1b2234" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Baiting | Portfolio" />
+  <meta
+    property="og:description"
+    content="An interactive pixel-island portfolio: coursework, personal game projects, resume and contact."
+  />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2234'/%3E%3Crect x='5' y='5' width='22' height='22' rx='5' fill='%23fbbf24'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='16' font-weight='bold' text-anchor='middle' fill='%23111827'%3EB%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Game HUD -->
+    <header class="game-hud">
+      <div class="hud-brand">
+        <span class="brand-badge">LV.777</span>
+        <div>
+          <h1 class="brand-title">Baiting | Portfolio</h1>
+          <p class="brand-subtitle" id="status-hint" aria-live="polite">Click anywhere on the map or use WASD to move. Approach a building and press Enter to explore.</p>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <!-- Keyboard Controls Hint (shown at >= 700px) -->
+        <div class="key-hints" role="group" aria-label="Keyboard Controls">
+          <span class="key-cap">W</span>
+          <span class="key-cap">A</span>
+          <span class="key-cap">S</span>
+          <span class="key-cap">D</span>
+          <span class="key-sep">Move</span>
+          <span class="key-cap key-enter">Enter</span>
+          <span class="key-sep">Open</span>
+        </div>
+
+        <!-- Exploration Progress Bar -->
+        <div class="quest-progress" title="Explored portfolio zones">
+          <span class="progress-label">Explored <strong id="progress-count">0/4</strong></span>
+          <div
+            class="progress-bar"
+            role="progressbar"
+            aria-label="Explored portfolio zones"
+            aria-valuemin="0"
+            aria-valuemax="4"
+            aria-valuenow="0"
+          >
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout (expands sidebar at >= 1100px) -->
+    <main class="main-layout">
+      <!-- Game Stage -->
+      <section class="stage-wrapper" aria-label="Interactive Portfolio Game Map">
+        <div class="game-world" id="game-world" tabindex="0">
+          <!-- Map Roads & Central Plaza -->
+          <div class="road road-horizontal" aria-hidden="true"></div>
+          <div class="road road-vertical" aria-hidden="true"></div>
+          <div class="central-plaza" aria-hidden="true">
+            <span>START</span>
+          </div>
+
+          <!-- Environmental Decorations -->
+          <div class="deco tree tree-1" aria-hidden="true">🌲</div>
+          <div class="deco tree tree-2" aria-hidden="true">🌳</div>
+          <div class="deco tree tree-3" aria-hidden="true">🌲</div>
+          <div class="deco tree tree-4" aria-hidden="true">🌳</div>
+          <div class="deco flower flower-1" aria-hidden="true">🌼</div>
+          <div class="deco flower flower-2" aria-hidden="true">🌷</div>
+          <div class="deco cloud cloud-1" aria-hidden="true">☁️</div>
+          <div class="deco cloud cloud-2" aria-hidden="true">☁️</div>
+          <div class="deco lamp lamp-1" aria-hidden="true">🏮</div>
+          <div class="deco lamp lamp-2" aria-hidden="true">🏮</div>
+
+          <!-- Click Destination Ripple Marker -->
+          <div class="click-marker" id="click-marker" aria-hidden="true"></div>
+
+          <!-- Zone 1: Coursework -->
+          <div
+            class="zone-node zone-class"
+            data-zone="class-works"
+            data-title="Coursework"
+            role="button"
+            tabindex="0"
+            aria-label="Go to Coursework zone"
+          >
+            <div class="zone-building">🏫</div>
+            <div class="zone-label">
+              <span class="zone-tag">ZONE 01</span>
+              <strong>Coursework</strong>
+            </div>
+            <div class="zone-visited-badge" aria-hidden="true">✓</div>
+          </div>
+
+          <!-- Zone 2: Personal Projects -->
+          <div
+            class="zone-node zone-personal"
+            data-zone="personal-works"
+            data-title="Personal Projects"
+            role="button"
+            tabindex="0"
+            aria-label="Go to Personal Projects zone"
+          >
+            <div class="zone-building">🧪</div>
+            <div class="zone-label">
+              <span class="zone-tag">ZONE 02</span>
+              <strong>Personal Projects</strong>
+            </div>
+            <div class="zone-visited-badge" aria-hidden="true">✓</div>
+          </div>
+
+          <!-- Zone 3: Resume -->
+          <div
+            class="zone-node zone-resume"
+            data-zone="resume"
+            data-title="Resume"
+            role="button"
+            tabindex="0"
+            aria-label="Go to Resume zone"
+          >
+            <div class="zone-building">📜</div>
+            <div class="zone-label">
+              <span class="zone-tag">ZONE 03</span>
+              <strong>Resume</strong>
+            </div>
+            <div class="zone-visited-badge" aria-hidden="true">✓</div>
+          </div>
+
+          <!-- Zone 4: Contact -->
+          <div
+            class="zone-node zone-contact"
+            data-zone="contact"
+            data-title="Contact"
+            role="button"
+            tabindex="0"
+            aria-label="Go to Contact zone"
+          >
+            <div class="zone-building">📮</div>
+            <div class="zone-label">
+              <span class="zone-tag">ZONE 04</span>
+              <strong>Contact</strong>
+            </div>
+            <div class="zone-visited-badge" aria-hidden="true">✓</div>
+          </div>
+
+          <!-- Playable Character -->
+          <div class="player" id="player">
+            <!-- Interaction Bubble Shown Near Buildings -->
+            <button type="button" class="interact-bubble" id="interact-bubble">
+              Press Enter
+            </button>
+            <div class="player-sprite" id="player-sprite" aria-hidden="true">
+              <div class="sprite-hat"></div>
+              <div class="sprite-head">
+                <span class="eye eye-l"></span>
+                <span class="eye eye-r"></span>
+              </div>
+              <div class="sprite-body"></div>
+              <div class="sprite-legs">
+                <span class="leg leg-l"></span>
+                <span class="leg leg-r"></span>
+              </div>
+            </div>
+            <div class="player-shadow" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Mobile / Small Screen Virtual D-Pad & Action Button -->
+        <div class="mobile-controls" role="group" aria-label="Touch Controls">
+          <div class="dpad">
+            <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Move Up">▲</button>
+            <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Move Left">◀</button>
+            <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Move Down">▼</button>
+            <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Move Right">▶</button>
+          </div>
+          <button type="button" class="action-enter-btn" id="mobile-enter-btn" disabled>
+            <span>ENTER</span>
+            <small id="mobile-enter-label">Approach a building</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- Desktop (>= 1100px) Exploration Guide & Quick Navigation Sidebar -->
+      <aside class="quest-sidebar" aria-label="Map Quick Guide">
+        <div class="sidebar-card">
+          <h2>🧭 Island Exploration Guide</h2>
+          <p class="sidebar-desc">
+            Welcome to my interactive portfolio! Roam freely with <strong>WASD</strong>, or <strong>click the map or waypoints below</strong> to auto-walk. Press <strong>Enter</strong> near any building to open its details.
+          </p>
+          <ul class="quest-list">
+            <li>
+              <button type="button" class="quest-jump-btn" data-jump="class-works">
+                <span class="q-icon">🏫</span>
+                <span class="q-text"><strong>Coursework</strong><small>Class assignments &amp; team projects</small></span>
+                <span class="q-state" data-state-for="class-works">Unexplored</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="quest-jump-btn" data-jump="personal-works">
+                <span class="q-icon">🧪</span>
+                <span class="q-text"><strong>Personal Projects</strong><small>Side experiments &amp; indie works</small></span>
+                <span class="q-state" data-state-for="personal-works">Unexplored</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="quest-jump-btn" data-jump="resume">
+                <span class="q-icon">📜</span>
+                <span class="q-text"><strong>Resume</strong><small>Education &amp; skill tree</small></span>
+                <span class="q-state" data-state-for="resume">Unexplored</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="quest-jump-btn" data-jump="contact">
+                <span class="q-icon">📮</span>
+                <span class="q-text"><strong>Contact</strong><small>Email, socials &amp; message box</small></span>
+                <span class="q-state" data-state-for="contact">Unexplored</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ==================== Zone Detail Modal ==================== -->
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon" id="modal-icon">🏫</span>
+          <h2 id="modal-title">Zone Title</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close modal (Esc)">
+          ✕ <span>ESC</span>
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <!-- 1. Coursework (cards auto-rendered from WORKS_DATA in js/script.js) -->
+        <article class="modal-section" id="section-class-works">
+          <p class="section-intro">
+            Selected assignments and team projects completed during my coursework. Click any card to view the full multi-image gallery.
+          </p>
+          <div class="portfolio-grid"></div>
+        </article>
+
+        <!-- 2. Personal Projects (cards auto-rendered from WORKS_DATA in js/script.js) -->
+        <article class="modal-section" id="section-personal-works">
+          <p class="section-intro">
+            Independent mini-projects, creative coding experiments, and side works built in my spare time. Click any card to view the full multi-image gallery.
+          </p>
+          <div class="portfolio-grid"></div>
+        </article>
+
+        <!-- 3. Resume -->
+        <article class="modal-section" id="section-resume">
+          <div class="resume-layout">
+            <!-- Left Profile Card -->
+            <div class="profile-card">
+              <div class="avatar-frame">
+                <img
+                  src="images/avatar.jpg"
+                  alt="Profile Avatar"
+                  class="replaceable-img"
+                  data-placeholder="images/avatar.jpg"
+                />
+              </div>
+              <h3>Baiting · Jiang</h3>
+              <p class="profile-role">Digital Media / Game Design Developer</p>
+              <p class="profile-bio">
+                Passionate about designing engaging game experiences. Focused on intuitive gameplay mechanics, playful micro-interactions, and visual storytelling.
+              </p>
+
+              <div class="skill-panel">
+                <h4>⚡ Skill Stats</h4>
+                <div class="skill-item">
+                  <div class="skill-head"><span>Unreal Engine / Game Development</span><span>90%</span></div>
+                  <div class="skill-track"><div class="skill-fill" style="width: 90%"></div></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-head"><span>Unity / Level Design</span><span>88%</span></div>
+                  <div class="skill-track"><div class="skill-fill" style="width: 88%"></div></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-head"><span>JavaScript / Interactive Dev</span><span>80%</span></div>
+                  <div class="skill-track"><div class="skill-fill" style="width: 80%"></div></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-head"><span>Visual Design / Figma Prototyping</span><span>85%</span></div>
+                  <div class="skill-track"><div class="skill-fill" style="width: 85%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Education & Experience Timeline -->
+            <div class="timeline-panel">
+              <div class="timeline-block">
+                <h4>🎓 Education</h4>
+                <ul class="timeline-list">
+                  <li>
+                    <span class="time-tag">2017.09 - 2022.06</span>
+                    <strong>Tianjin University · B.S. in Architecture Design / Sustainable Design</strong>
+                    <p>Graduated with a focus on Space Analysis and Data Visualization.</p>
+                  </li>
+                  <li>
+                    <span class="time-tag">2026.09 - Present</span>
+                    <strong>University of Michigan · M.S. in Information Science / User-Centered Agile Development</strong>
+                    <p>Core Interests: Game Development, Web Frontend Development, Responsive Interface Design, Interaction Prototyping.</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="timeline-block">
+                <h4>Work &amp; Internships</h4>
+                <ul class="timeline-list">
+                  <li>
+                    <span class="time-tag">2023.10 - 2026.08</span>
+                    <strong>Indie Game Developer</strong>
+                    <p>Independently designed and built 4 indie games, exploring various genres and mechanics.</p>
+                  </li>
+                  <li>
+                    <span class="time-tag">2022.07 - 2023.09</span>
+                    <strong>Southwest China Architectural Design & Research Institute | Visual Design Department</strong>
+                    <p>Assisted in the design and visualization of architectural projects using various digital tools.</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Contact -->
+        <article class="modal-section" id="section-contact">
+          <div class="contact-layout">
+            <div class="contact-info-card">
+              <h3>📮 Get in Touch / Collaboration</h3>
+              <p>Whether it is coursework discussion, internship opportunities, or fun indie collaborations, feel free to send me a "pixel letter"!</p>
+
+              <ul class="contact-links">
+                <li>
+                  <span>📧 Email:</span>
+                  <strong id="email-text">baitingj@umich.edu</strong>
+                  <button type="button" class="copy-btn" id="copy-email-btn">Copy</button>
+                </li>
+                <li>
+                  <span>💻 GitHub:</span>
+                  <a href="https://github.com/mosqitoe" target="_blank" rel="noopener noreferrer">github.com/mosqitoe</a>
+                </li>
+                <li>
+                  <span>🎨 Portfolio:</span>
+                  <a href="https://baitingj.myportfolio.com/" target="_blank" rel="noopener noreferrer">baitingj.myportfolio.com</a>
+                </li>
+              </ul>
+
+              <div class="qr-box">
+                <img
+                  src="images/wechat-qr.jpg"
+                  alt="WeChat QR Code"
+                  class="replaceable-img"
+                  data-placeholder="images/wechat-qr.jpg"
+                />
+                <div>
+                  <strong>WeChat QR Code</strong>
+                </div>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contact-form">
+              <h3>✉️ Send a Pixel Message</h3>
+              <label>
+                Your Name
+                <input type="text" name="name" placeholder="e.g., Adventurer Alex" required />
+              </label>
+              <label>
+                Email Address
+                <input type="email" name="email" placeholder="name@example.com" required />
+              </label>
+              <label>
+                Message
+                <textarea name="message" rows="4" placeholder="Share your ideas, feedback, or collaboration plans..." required></textarea>
+              </label>
+              <button type="submit" class="submit-btn">Send Letter ✈️</button>
+            </form>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Project Multi-Image Gallery Modal (Lightbox) ==================== -->
+  <div class="lightbox-overlay" id="work-lightbox" aria-hidden="true">
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <header class="lightbox-header">
+        <div class="lightbox-title-wrap">
+          <span class="work-badge" id="lightbox-badge"></span>
+          <h3 id="lightbox-title">Project Title</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="lightbox-close-btn" aria-label="Close project details (Esc)">
+          ✕ <span>ESC</span>
+        </button>
+      </header>
+
+      <div class="lightbox-body">
+        <!-- Main Image Stage & Prev/Next Controls -->
+        <div class="lightbox-stage">
+          <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+          <figure class="lightbox-figure">
+            <img id="lightbox-main-img" alt="" />
+            <figcaption class="lightbox-caption-bar">
+              <span id="lightbox-caption"></span>
+              <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+            </figcaption>
+          </figure>
+          <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next image">›</button>
+        </div>
+
+        <!-- Thumbnail Strip -->
+        <div class="lightbox-thumbs" id="lightbox-thumbs" role="group" aria-label="Switch project images"></div>
+
+        <!-- Project Description & Tags -->
+        <div class="lightbox-meta">
+          <p id="lightbox-desc"></p>
+          <div class="tag-row" id="lightbox-tags"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Progressive enhancement fallback: the portfolio content is rendered by js/script.js -->
+  <noscript>
+    <div class="nojs-notice">
+      This portfolio is an interactive map that needs JavaScript to open the project galleries. Please enable
+      JavaScript &mdash; or email <a href="mailto:baitingj@umich.edu">baitingj@umich.edu</a> for the full portfolio PDF.
+    </div>
+  </noscript>
+</body>
+</html>
